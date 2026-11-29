@@ -367,7 +367,77 @@
     scrollTrigger: { trigger: ".process", start: "top top", end: "+=300%", pin: true, scrub: .6 }
   });
 
-  // projeler: bütün ekranlarda dikey kaydırma yatay galeriye dönüşür
+  // projeler: yansımalı S eğrisi galeri; çalışamazsa düz yatay galeri
+  if (!ribbonGallery()) flatGallery();
+
+  function ribbonGallery() {
+    const section = $(".works"), stage = $(".ribbon"), canvas = $("canvas", stage);
+    const open = $(".ribbon-open"), hint = $(".ribbon-hint"), help = hint.textContent;
+    const last = S.projeler.length - 1;
+    section.classList.add("gl"); // tuval ölçülebilsin diye önce görünür yapılır
+    const ribbon = window.createRibbon?.({
+      stage, canvas,
+      items: S.projeler.map((p) => ({ src: cover(p) })),
+      onChange(i) {
+        const p = S.projeler[i];
+        $(".ribbon-title").innerHTML = esc(p.ad) + tag(p);
+        $(".ribbon-meta").textContent = [`${i + 1} / ${last + 1}`, p.tur, p.yer, p.yil].filter(Boolean).join(" · ");
+        open.dataset.id = p.id;
+      },
+      onFocus(on) {
+        stage.classList.toggle("focused", on);
+        hint.textContent = on ? "Geri dönmek için dokun veya Esc’ye bas" : help;
+      }
+    });
+    if (!ribbon) {
+      section.classList.remove("gl");
+      return false;
+    }
+
+    let index = 0;
+    const pin = ScrollTrigger.create({
+      trigger: section, start: "top top", end: () => `+=${Math.max(1, last) * innerHeight * .65}`, pin: true, invalidateOnRefresh: true,
+      onUpdate(self) {
+        // tam sayılarda hafifçe oyalanan geçiş
+        const t = self.progress * last, i = Math.floor(t), f = t - i;
+        index = Math.round(t);
+        ribbon.go(i + f * f * (3 - 2 * f));
+      }
+    });
+    const scrollToY = (y, immediate) => (lenis ? lenis.scrollTo(y, { immediate }) : scrollTo(0, y));
+    const yFor = (t) => pin.start + (last ? Math.max(0, Math.min(last, t)) / last : 0) * (pin.end - pin.start);
+    $(".ribbon-prev").onclick = () => scrollToY(yFor(index - 1));
+    $(".ribbon-next").onclick = () => scrollToY(yFor(index + 1));
+
+    // yana sürükleme sayfa kaydırmasına çevrilir; dikey kaydırma tarayıcıya kalır
+    let drag = null;
+    canvas.addEventListener("pointerdown", (e) => {
+      drag = { x: e.clientX, y: e.clientY, from: scrollY, moved: false };
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      if (Math.abs(dx) < 6 && Math.abs(e.clientY - drag.y) < 6) return;
+      drag.moved = true;
+      if (ribbon.focused) return;
+      const step = (pin.end - pin.start) / Math.max(1, last);
+      scrollToY(Math.max(pin.start, Math.min(pin.end, drag.from - (dx / Math.min(innerWidth, 1000)) * 2.2 * step)), true);
+    });
+    canvas.addEventListener("pointerup", (e) => {
+      if (!drag) return;
+      if (!drag.moved) ribbon.click(e);
+      else if (!ribbon.focused) scrollToY(yFor(index));
+      drag = null;
+    });
+    canvas.addEventListener("pointercancel", () => (drag = null));
+    addEventListener("keydown", (e) => e.key === "Escape" && modal.hidden && ribbon.close());
+    // ekran kartı bağlantısı koparsa sayfa yenilenince galeri geri gelir
+    canvas.addEventListener("webglcontextlost", (e) => e.preventDefault());
+    return true;
+  }
+
+  function flatGallery() {
   const track = $(".works-track");
   const dist = () => Math.max(0, track.scrollWidth - document.documentElement.clientWidth);
   const horizontal = gsap.to(track, {
@@ -388,6 +458,7 @@
     const y = horizontal.scrollTrigger.start + Math.min(dist(), Math.max(0, card.offsetLeft - innerWidth * .1));
     lenis ? lenis.scrollTo(y) : scrollTo(0, y);
   });
+  }
 
   // başlık açılışları
   $$(".split:not(.contact-title)").forEach((el) => gsap.from(split(el), {

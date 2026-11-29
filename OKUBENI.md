@@ -17,6 +17,11 @@ Site yayındaysa `site-adresi/admin.html` herkese açılır ama GitHub anahtarı
 - **En kolayı:** https://app.netlify.com/drop adresine bu klasörü sürükle bırak (kalıcı olması için ücretsiz hesap aç).
 - **GitHub Pages:** Arkadaşının GitHub hesabında `kullaniciadi.github.io` adlı herkese açık bir depo aç, bu klasörün içindekileri yükle.
 
+## Proje galerisi
+Yansımalı S eğrisi galeri (`ribbon.js`), &Toc'un "Reflective S-Curve WebGL Gallery" çalışmasından uyarlandı: https://codepen.io/ol-ivier
+
+Kendi fotoğraflarını ekledikten sonra `index.html` dosyasını çift tıklayarak açarsan tarayıcı güvenliği yüzünden düz yatay galeri görünür. Yayındaki sitede (ve panelden **Önizle** ile) 3 boyutlu galeri çalışır.
+
 ## Kullanılan kütüphaneler (`vendor/`)
 - GSAP 3.15.1 + ScrollTrigger — https://github.com/greensock/GSAP (https://gsap.com/standard-license)
 - Lenis 1.3.29 — https://github.com/darkroomengineering/lenis (MIT)

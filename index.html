@@ -60,6 +60,23 @@
     </section>
 
     <section class="works" id="projeler">
+      <div class="ribbon">
+        <canvas aria-hidden="true"></canvas>
+        <div class="ribbon-head">
+          <p class="mono label">(03) Seçili işler</p>
+          <h2 class="split">Projeler</h2>
+        </div>
+        <div class="ribbon-foot">
+          <p class="ribbon-title" aria-live="polite"></p>
+          <p class="mono ribbon-meta"></p>
+          <div class="ribbon-actions mono">
+            <button type="button" class="ribbon-prev" aria-label="Önceki proje">←</button>
+            <button type="button" class="ribbon-open">Projeyi incele</button>
+            <button type="button" class="ribbon-next" aria-label="Sonraki proje">→</button>
+          </div>
+          <p class="mono ribbon-hint">Kaydır veya sürükle · Büyütmek için görsele dokun</p>
+        </div>
+      </div>
       <div class="works-track">
         <div class="works-intro">
           <p class="mono label">(03) Seçili işler</p>
@@ -123,6 +140,7 @@
   <script src="vendor/lenis.min.js"></script>
   <script src="content.js"></script>
   <script src="art.js"></script>
+  <script src="ribbon.js"></script>
   <script src="boot.js"></script>
 </body>
 </html>
