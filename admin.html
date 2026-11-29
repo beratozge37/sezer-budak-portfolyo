@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://api.github.com; script-src 'self'">
+  <title>Yönetici Paneli</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header>
+    <strong>Yönetici Paneli</strong>
+    <span id="durum" role="status"></span>
+    <button type="button" id="onizle">Önizle</button>
+    <button type="button" id="klasor" class="ana">Klasöre kaydet</button>
+  </header>
+
+  <nav id="sekmeler"></nav>
+  <main id="form"></main>
+
+  <template id="yayin">
+    <p><b>1. Bu bilgisayara kaydet:</b> Üstteki <b>Klasöre kaydet</b> düğmesine bas ve <code>index.html</code> dosyasının bulunduğu site klasörünü seç (Chrome veya Edge).</p>
+    <p><b>2. GitHub’a gönder:</b> Aşağıyı doldur. Anahtar (token) olarak GitHub → Settings → Developer settings → <b>Fine-grained tokens</b> bölümünden, <b>yalnızca bu depo</b> için <b>Contents: Read and write</b> izni olan bir anahtar oluştur. Anahtar kaydedilmez; sayfayı kapatınca silinir. Kimseyle paylaşma.</p>
+    <label>Depo (kullanıcı/depo)<input id="gh-depo" autocomplete="off"></label>
+    <label>Dal<input id="gh-dal" value="main" autocomplete="off"></label>
+    <label>Anahtar<input id="gh-anahtar" type="password" autocomplete="off"></label>
+    <button type="button" id="gh-gonder" class="ana">GitHub’a gönder</button>
+    <hr>
+    <p><b>Yedek / diğer yol:</b></p>
+    <button type="button" id="indir">content.js indir</button>
+    <button type="button" id="vazgec" class="sil">Taslağı sil, kayıtlı hâle dön</button>
+  </template>
+
+  <script src="content.js"></script>
+  <script src="boot.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

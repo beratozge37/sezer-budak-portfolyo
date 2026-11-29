@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sezer Budak — İç Mimarlık Portfolyosu</title>
+  <meta name="description" content="Sezer Budak, iç mimarlık öğrencisi. Projeler, çizimler ve maketler.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M5 27V11L16 4l11 7v16z' fill='none' stroke='%23e5562b' stroke-width='3'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/lenis.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-site>
+  <div class="loader" aria-hidden="true">
+    <svg viewBox="0 0 200 140"><path class="loader-path" d="M10 130H190M30 130V60L100 15l70 45v70M75 130V90h50v40M30 60h140"/></svg>
+    <span class="loader-line mono">İç mimarlık portfolyosu</span>
+    <span class="loader-count mono">0</span>
+  </div>
+
+  <div class="progress" aria-hidden="true"></div>
+  <div class="cursor mono" aria-hidden="true">İncele</div>
+
+  <header class="top">
+    <a class="logo" href="#giris" data-bind="isim"></a>
+    <nav aria-label="Ana menü">
+      <a href="#projeler">Projeler</a>
+      <a href="#cizimler">Çizimler</a>
+      <a href="#hakkimda">Hakkımda</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+    <button class="theme mono" type="button" aria-label="Temayı değiştir">Ozalit</button>
+  </header>
+
+  <main>
+    <section class="hero" id="giris">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <svg class="hero-drawing" viewBox="0 0 800 600" aria-hidden="true"></svg>
+      <div class="hero-text">
+        <p class="mono hero-meta"><span data-bind="unvan"></span> — <span data-bind="sehir"></span></p>
+        <h1 class="hero-title" data-bind="isim"></h1>
+        <p class="hero-slogan" data-bind="slogan"></p>
+      </div>
+      <p class="scroll-hint mono" aria-hidden="true">Kaydır ↓</p>
+    </section>
+
+    <section class="manifesto">
+      <p class="mono label">(01) Yaklaşım</p>
+      <p class="manifesto-text" data-bind="manifesto"></p>
+    </section>
+
+    <section class="process" aria-label="Tasarım süreci">
+      <div class="process-info">
+        <p class="mono label">(02) Süreç</p>
+        <ol class="steps"></ol>
+        <div class="step-bar"><i></i></div>
+      </div>
+      <svg class="massing" viewBox="-300 -320 600 550" role="img" aria-label="Bir odanın adım adım tasarlanmasını gösteren aksonometrik diyagram"></svg>
+    </section>
+
+    <section class="works" id="projeler">
+      <div class="works-track">
+        <div class="works-intro">
+          <p class="mono label">(03) Seçili işler</p>
+          <h2 class="split">Projeler</h2>
+          <p class="mono">Detay için projeye tıkla →</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="index">
+      <p class="mono label">(04) Dizin</p>
+      <ul class="index-list"></ul>
+      <div class="index-preview" aria-hidden="true"><img alt=""></div>
+    </section>
+
+    <section class="drawings" id="cizimler">
+      <div class="section-head">
+        <p class="mono label">(05) Arşiv</p>
+        <h2 class="split">Çizimler</h2>
+        <div class="filters" role="group" aria-label="Çizim filtresi"></div>
+      </div>
+      <div class="drawing-grid"></div>
+    </section>
+
+    <section class="about" id="hakkimda">
+      <figure class="portrait"><img alt="Portre"></figure>
+      <div class="about-body">
+        <p class="mono label">(06) Hakkımda</p>
+        <h2 class="split">Merhaba.</h2>
+        <div class="about-text"></div>
+        <p class="mono school" data-bind="okul"></p>
+        <ul class="timeline"></ul>
+      </div>
+    </section>
+
+    <div class="marquee" aria-label="Kullandığım araçlar"><div class="marquee-track"></div></div>
+
+    <footer class="contact" id="iletisim">
+      <p class="mono label">(07) İletişim</p>
+      <h2 class="contact-title split">Birlikte çizelim.</h2>
+      <a class="mail"></a>
+      <div class="links"></div>
+      <p class="mono foot">© <span class="year"></span> <span data-bind="isim"></span></p>
+    </footer>
+  </main>
+
+  <div class="project" role="dialog" aria-modal="true" aria-labelledby="project-title" hidden data-lenis-prevent>
+    <button class="close mono" type="button">Kapat ✕</button>
+    <div class="project-body"></div>
+  </div>
+
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Çizim görüntüleyici" hidden data-lenis-prevent>
+    <button class="close mono" type="button">Kapat ✕</button>
+    <button class="prev" type="button" aria-label="Önceki">←</button>
+    <figure><img alt=""><figcaption class="mono"></figcaption></figure>
+    <button class="next" type="button" aria-label="Sonraki">→</button>
+  </div>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+  <script src="content.js"></script>
+  <script src="art.js"></script>
+  <script src="boot.js"></script>
+</body>
+</html>
